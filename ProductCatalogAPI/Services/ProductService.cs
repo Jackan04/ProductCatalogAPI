@@ -23,9 +23,9 @@ public class ProductService : IProductService
             query = query.Where(p => p.Category == category);
         }
 
-        var items = await query.ToListAsync();
-
-        return items.Select(p => new ProductResponseDto(p.ID, p.Name, p.Category, p.Price, p.Stock));
+        return await query
+                        .Select(p => new ProductResponseDto(p.ID, p.Name, p.Category, p.Price, p.Stock))
+                        .ToListAsync();
     }
 
     public async Task<ProductResponseDto?> GetByIdAsync(Guid id)

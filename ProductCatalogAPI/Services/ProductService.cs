@@ -22,7 +22,7 @@ public class ProductService : IProductService
         {
             query = query.Where(p => p.Category == category);
         }
-
+        
         return await query
                         .Select(p => new ProductResponseDto(p.ID, p.Name, p.Category, p.Price, p.Stock))
                         .ToListAsync();
@@ -30,11 +30,10 @@ public class ProductService : IProductService
 
     public async Task<ProductResponseDto?> GetByIdAsync(Guid id)
     {
-        var product = await _context.Products.FindAsync(id);
-
-        if (product is null) return null;
-
-        return new ProductResponseDto(product.ID, product.Name, product.Category, product.Price, product.Stock);
+        return await _context.Products
+                                 .Where(p => p.ID == id)
+                                 .Select(p => new ProductResponseDto(p.ID, p.Name, p.Category, p.Price, p.Stock))
+                                 .FirstOrDefaultAsync();
     }
     public async Task<ProductResponseDto> CreateAsync(CreateProductDto dto)
     {

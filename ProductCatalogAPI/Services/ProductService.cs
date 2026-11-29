@@ -47,7 +47,7 @@ public class ProductService : IProductService
 
     public async Task<bool> DeleteAsync(Guid id)
     {
-        var product = await _context.Products.FirstOrDefaultAsync(p => p.ID == id);
+        var product = await _context.Products.FindAsync(id);
 
         if (product is null) return false;
 

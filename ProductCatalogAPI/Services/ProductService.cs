@@ -46,14 +46,11 @@ public class ProductService : IProductService
 
     public async Task<bool> DeleteAsync(Guid id)
     {
-        var product = await _context.Products.FindAsync(id);
-
-        if (product is null) return false;
-
-        _context.Products.Remove(product);
-        await _context.SaveChangesAsync();
-
-        return true;
+        var rows = await _context.Products
+                                .Where(p => p.ID == id)
+                                .ExecuteDeleteAsync();
+        
+        return rows > 0;
     }
 
     public async Task<bool> UpdateAsync(Guid id, UpdateProductDto dto)

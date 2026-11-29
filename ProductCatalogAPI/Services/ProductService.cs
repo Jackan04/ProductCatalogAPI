@@ -30,7 +30,7 @@ public class ProductService : IProductService
 
     public async Task<ProductResponseDto?> GetByIdAsync(Guid id)
     {
-        var product = await _context.Products.FirstOrDefaultAsync(p => p.ID == id);
+        var product = await _context.Products.FindAsync(id);
 
         if (product is null) return null;
 
@@ -53,7 +53,7 @@ public class ProductService : IProductService
 
         _context.Products.Remove(product);
         await _context.SaveChangesAsync();
-        
+
         return true;
     }
 

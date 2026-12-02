@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ProductCatalogAPI.Data;
 using ProductCatalogAPI.Dtos;
+using ProductCatalogAPI.Enums;
 using ProductCatalogAPI.Models;
 
 namespace ProductCatalogAPI.Services;
@@ -64,5 +65,18 @@ public class ProductService : IProductService
         await _context.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<StockUpdateResult> DecreaseStockAsync(Guid id, int quantity)
+    {
+        var product = await _context.Products.FindAsync(id);
+
+        if (product is null) return StockUpdateResult.NotFound;
+        if (quantity < 1 || product.Stock < quantity) return StockUpdateResult.InsufficientStock;
+
+        product.Stock -= quantity;
+        await _context.SaveChangesAsync();
+
+        return StockUpdateResult.Success;
     }
 }

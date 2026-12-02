@@ -29,14 +29,4 @@ public record Product
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = null;
     }
-
-    public Product(string name, string category, decimal price, int stock)
-    {
-        Name = name;
-        Category = category;
-        Price = price;
-        Stock = stock;
-        CreatedAt = DateTime.UtcNow;
-        UpdatedAt = null;
-    }
 }

@@ -22,9 +22,9 @@ public class ProductService : IProductService
         {
             query = query.Where(p => p.Category == category);
         }
-        
+
         return await query
-                        .Select(p => new ProductResponseDto(p.ID, p.Name, p.Category, p.Price, p.Stock))
+                        .Select(p => new ProductResponseDto(p.ID, p.Name, p.Description, p.Category, p.ImageUrl, p.Price, p.Stock, p.CreatedAt, p.UpdatedAt))
                         .ToListAsync();
     }
 
@@ -32,7 +32,7 @@ public class ProductService : IProductService
     {
         return await _context.Products
                                  .Where(p => p.ID == id)
-                                 .Select(p => new ProductResponseDto(p.ID, p.Name, p.Category, p.Price, p.Stock))
+                                 .Select(p => new ProductResponseDto(p.ID, p.Name, p.Description, p.Category, p.ImageUrl, p.Price, p.Stock, p.CreatedAt, p.UpdatedAt))
                                  .FirstOrDefaultAsync();
     }
     public async Task<ProductResponseDto> CreateAsync(CreateProductDto dto)
@@ -49,7 +49,7 @@ public class ProductService : IProductService
         var rows = await _context.Products
                                 .Where(p => p.ID == id)
                                 .ExecuteDeleteAsync();
-        
+
         return rows > 0;
     }
 

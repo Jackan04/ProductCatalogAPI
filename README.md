@@ -7,8 +7,9 @@ The project initially used local sample data in the form of a in-memory list. Th
 I later expanded the project by replacing the in-memory storage with a real PostgreSQL database. This meant refactoring the existing codebase to introduce Entity Framework Core for data access, update the product service to use the database context, and add migrations for creating and managing the database schema.
 
 ## Backlog
-* Integration tests
+* Support for making an order (Order & OrderItem)
 * Authentication 
+* Integration & unit testing
 
 
 ## What it can do

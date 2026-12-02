@@ -9,11 +9,11 @@ using ProductCatalogAPI.Data;
 
 #nullable disable
 
-namespace ProductCatalogAPI.Migrations
+namespace ProductCatalogAPI.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261021083920_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261202132954_UpdateProductModel")]
+    partial class UpdateProductModel
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -35,6 +35,16 @@ namespace ProductCatalogAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -44,6 +54,9 @@ namespace ProductCatalogAPI.Migrations
 
                     b.Property<int>("Stock")
                         .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("ID");
 

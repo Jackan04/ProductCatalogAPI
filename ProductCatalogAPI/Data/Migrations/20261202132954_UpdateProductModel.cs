@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace ProductCatalogAPI.Migrations
+namespace ProductCatalogAPI.Data.Migrations
 {
     /// <inheritdoc />
     public partial class UpdateProductModel : Migration

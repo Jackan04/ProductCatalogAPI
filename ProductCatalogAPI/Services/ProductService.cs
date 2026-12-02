@@ -60,6 +60,7 @@ public class ProductService : IProductService
         if (product is null) return false;
 
         _context.Entry(product).CurrentValues.SetValues(dto);
+        product.UpdatedAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
 
         return true;

@@ -37,11 +37,11 @@ public class ProductService : IProductService
     }
     public async Task<ProductResponseDto> CreateAsync(CreateProductDto dto)
     {
-        var product = new Product(dto.Name, dto.Category, dto.Price, dto.Stock);
+        var product = new Product(dto.Name, dto.Description, dto.Category, dto.ImageUrl, dto.Price, dto.Stock);
         _context.Add(product);
         await _context.SaveChangesAsync();
 
-        return new ProductResponseDto(product.ID, product.Name, product.Category, product.Price, product.Stock);
+        return new ProductResponseDto(product.ID, product.Name, product.Description, product.Category, product.ImageUrl, product.Price, product.Stock, product.CreatedAt, product.UpdatedAt);
     }
 
     public async Task<bool> DeleteAsync(Guid id)

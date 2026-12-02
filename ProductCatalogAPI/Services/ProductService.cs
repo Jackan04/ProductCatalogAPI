@@ -9,12 +9,10 @@ namespace ProductCatalogAPI.Services;
 public class ProductService : IProductService
 {
     private readonly ApplicationDbContext _context;
-
     public ProductService(ApplicationDbContext context)
     {
         _context = context;
     }
-
     public async Task<IEnumerable<ProductResponseDto>> GetAllAsync(string? category)
     {
         var query = _context.Products.AsQueryable();
@@ -28,7 +26,6 @@ public class ProductService : IProductService
                         .Select(p => new ProductResponseDto(p.ID, p.Name, p.Description, p.Category, p.ImageUrl, p.Price, p.Stock, p.CreatedAt, p.UpdatedAt))
                         .ToListAsync();
     }
-
     public async Task<ProductResponseDto?> GetByIdAsync(Guid id)
     {
         return await _context.Products
@@ -45,15 +42,6 @@ public class ProductService : IProductService
         return new ProductResponseDto(product.ID, product.Name, product.Description, product.Category, product.ImageUrl, product.Price, product.Stock, product.CreatedAt, product.UpdatedAt);
     }
 
-    public async Task<bool> DeleteAsync(Guid id)
-    {
-        var rows = await _context.Products
-                                .Where(p => p.ID == id)
-                                .ExecuteDeleteAsync();
-
-        return rows > 0;
-    }
-
     public async Task<bool> UpdateAsync(Guid id, UpdateProductDto dto)
     {
         var product = await _context.Products.FindAsync(id);
@@ -66,7 +54,6 @@ public class ProductService : IProductService
 
         return true;
     }
-
     public async Task<StockUpdateResult> DecreaseStockAsync(Guid id, int quantity)
     {
         var product = await _context.Products.FindAsync(id);
@@ -78,5 +65,13 @@ public class ProductService : IProductService
         await _context.SaveChangesAsync();
 
         return StockUpdateResult.Success;
+    }
+    public async Task<bool> DeleteAsync(Guid id)
+    {
+        var rows = await _context.Products
+                                .Where(p => p.ID == id)
+                                .ExecuteDeleteAsync();
+
+        return rows > 0;
     }
 }

@@ -57,6 +57,24 @@ namespace ProductCatalogAPI.Controllers
             return NoContent();
         }
 
+        [HttpPatch("{id}/stock")]
+        public async Task<ActionResult> DecreaseStock(Guid id, [FromBody] int quantity)
+        {
+            var result = await _service.DecreaseStockAsync(id, quantity);
+
+            switch (result)
+            {
+                case Enums.StockUpdateResult.Success:
+                    return NoContent();
+                case Enums.StockUpdateResult.NotFound:
+                    return NotFound();
+                case Enums.StockUpdateResult.InsufficientStock:
+                    return Conflict("Insufficient stock available.");
+                default:
+                    return StatusCode(500);
+            }
+        }
+
         [HttpDelete("{id}")]
 
         public async Task<ActionResult> Delete(Guid id)

@@ -2,11 +2,11 @@ namespace ProductCatalogAPI.Models;
 
 public record Product
 {
-    public Guid ID { get; init; } = Guid.NewGuid();
-    public string Name { get; set; } = string.Empty;
-    public string Description { get; set; } = string.Empty;
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public string Name { get; set; }
+    public string Description { get; set; }
 
-    public string Category { get; set; } = string.Empty;
+    public string Category { get; set; }
     public string? ImageUrl { get; set; }
 
     public decimal Price { get; set; }

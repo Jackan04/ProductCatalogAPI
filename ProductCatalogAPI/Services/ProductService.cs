@@ -23,14 +23,14 @@ public class ProductService : IProductService
         }
 
         return await query
-                        .Select(p => new ProductResponseDto(p.ID, p.Name, p.Description, p.Category, p.ImageUrl, p.Price, p.Stock, p.CreatedAt, p.UpdatedAt))
+                        .Select(p => new ProductResponseDto(p.Id, p.Name, p.Description, p.Category, p.ImageUrl, p.Price, p.Stock, p.CreatedAt, p.UpdatedAt))
                         .ToListAsync();
     }
     public async Task<ProductResponseDto?> GetByIdAsync(Guid id)
     {
         return await _context.Products
-                                 .Where(p => p.ID == id)
-                                 .Select(p => new ProductResponseDto(p.ID, p.Name, p.Description, p.Category, p.ImageUrl, p.Price, p.Stock, p.CreatedAt, p.UpdatedAt))
+                                 .Where(p => p.Id == id)
+                                 .Select(p => new ProductResponseDto(p.Id, p.Name, p.Description, p.Category, p.ImageUrl, p.Price, p.Stock, p.CreatedAt, p.UpdatedAt))
                                  .FirstOrDefaultAsync();
     }
     public async Task<ProductResponseDto> CreateAsync(CreateProductDto dto)
@@ -39,7 +39,7 @@ public class ProductService : IProductService
         _context.Add(product);
         await _context.SaveChangesAsync();
 
-        return new ProductResponseDto(product.ID, product.Name, product.Description, product.Category, product.ImageUrl, product.Price, product.Stock, product.CreatedAt, product.UpdatedAt);
+        return new ProductResponseDto(product.Id, product.Name, product.Description, product.Category, product.ImageUrl, product.Price, product.Stock, product.CreatedAt, product.UpdatedAt);
     }
 
     public async Task<bool> UpdateAsync(Guid id, UpdateProductDto dto)
@@ -69,7 +69,7 @@ public class ProductService : IProductService
     public async Task<bool> DeleteAsync(Guid id)
     {
         var rows = await _context.Products
-                                .Where(p => p.ID == id)
+                                .Where(p => p.Id == id)
                                 .ExecuteDeleteAsync();
 
         return rows > 0;

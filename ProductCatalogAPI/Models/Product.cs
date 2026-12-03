@@ -12,8 +12,8 @@ public record Product
     public decimal Price { get; set; }
     public int Stock { get; set; }
 
-    public DateTime CreatedAt { get; init; }
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
+    public DateTime? UpdatedAt { get; set; } = null;
 
     public Product(string name, string description, string category, string? imageUrl, decimal price, int stock)
     {
@@ -25,8 +25,5 @@ public record Product
 
         Price = price;
         Stock = stock;
-
-        CreatedAt = DateTime.UtcNow;
-        UpdatedAt = null;
     }
 }

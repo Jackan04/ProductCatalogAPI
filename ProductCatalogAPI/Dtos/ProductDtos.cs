@@ -1,7 +1,7 @@
 namespace ProductCatalogAPI.Dtos;
 
 public record ProductResponseDto(
-    Guid ID, 
+    Guid Id, 
     string Name,
     string Description, 
     string Category, 

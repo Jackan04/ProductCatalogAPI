@@ -2,7 +2,7 @@ namespace ProductCatalogAPI.Models;
 
 public class CartItem
 {
-    public Guid ID { get; init; } = Guid.NewGuid();
+    public Guid Id { get; init; } = Guid.NewGuid();
 
     public string Name { get; set; }
     public int Quantity { get; set; }

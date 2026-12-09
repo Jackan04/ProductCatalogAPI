@@ -4,7 +4,7 @@ namespace ProductCatalogAPI.Dtos;
 
 public record CartResponseDto(
     Guid Id,
-    ICollection<CartItemResponseDto> Items,
+    IEnumerable<CartItemResponseDto> Items,
     decimal TotalPrice,
     DateTime CreatedAt,
     DateTime? UpdatedAt
@@ -12,9 +12,9 @@ public record CartResponseDto(
 
 
 public record CreateCartDto(
-    ICollection<CreateCartItemDto> Items
+    IEnumerable<CreateCartItemDto> Items
 );
 
 public record UpdateCartDto(
-    ICollection<CreateCartItemDto> Items
+    IEnumerable<CreateCartItemDto> Items
 );

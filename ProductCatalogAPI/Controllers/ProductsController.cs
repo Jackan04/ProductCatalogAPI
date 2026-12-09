@@ -43,7 +43,7 @@ namespace ProductCatalogAPI.Controllers
 
             return CreatedAtAction(
                 nameof(GetById),
-                new { id = newProduct.ID },
+                new { id = newProduct.Id },
                 newProduct);
         }
 

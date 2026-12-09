@@ -4,7 +4,7 @@ namespace ProductCatalogAPI.Models;
 
 public class Order
 {
-    public Guid ID { get; init; }
+    public Guid Id { get; init; }
     public string OrderAdress { get; set; }
     public DateTime CreatedAt { get; init; }
     public DateTime? UpdatedAt { get; set; }
@@ -15,7 +15,7 @@ public class Order
     
     public Order(Cart cart)
     {
-        ID = Guid.NewGuid();
+        Id = Guid.NewGuid();
         OrderAdress = string.Empty;
         Cart = cart;
         CreatedAt = DateTime.Now;

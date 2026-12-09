@@ -13,9 +13,9 @@ public class Order
     public Guid CartId { get; set; }
     public Cart Cart { get; set; }
 
-    public Order(Cart cart)
+    public Order(Cart cart, string orderAdress)
     {
-        OrderAdress = string.Empty;
+        OrderAdress = orderAdress;
         Cart = cart;
         CreatedAt = DateTime.Now;
         Status = OrderStatus.Pending;

@@ -14,7 +14,3 @@ public record CartResponseDto(
 public record CreateCartDto(
     IEnumerable<CreateCartItemDto> Items
 );
-
-public record UpdateCartDto(
-    IEnumerable<CreateCartItemDto> Items
-);

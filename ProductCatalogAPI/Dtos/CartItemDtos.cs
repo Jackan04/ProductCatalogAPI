@@ -12,3 +12,5 @@ public record CreateCartItemDto(
     int Quantity,
     Guid ProductId
 );
+
+public record UpdateCartItemDto(int Quantity);

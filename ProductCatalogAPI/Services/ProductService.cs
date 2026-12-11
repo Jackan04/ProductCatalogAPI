@@ -36,7 +36,7 @@ public class ProductService : IProductService
     }
     public async Task<ProductResponseDto> CreateAsync(CreateProductDto dto)
     {
-        var product = new Product(dto.Name, dto.Description, dto.Category, dto.ImageUrl, dto.Price, dto.Stock);
+        var product = ProductMapper.ToNewProduct(dto);
         _context.Add(product);
         await _context.SaveChangesAsync();
 
@@ -72,7 +72,6 @@ public class ProductService : IProductService
         var rows = await _context.Products
                                 .Where(p => p.Id == id)
                                 .ExecuteDeleteAsync();
-
         return rows > 0;
     }
 }

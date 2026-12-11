@@ -48,13 +48,13 @@ namespace ProductCatalogAPI.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult> Update(Guid id, [FromBody] UpdateProductDto dto)
+        public async Task<ActionResult<ProductResponseDto>> Update(Guid id, [FromBody] UpdateProductDto dto)
         {
-            var success = await _service.UpdateAsync(id, dto);
+            var updatedProduct = await _service.UpdateAsync(id, dto);
 
-            if (!success) return NotFound($"Product not found ({id})");
+            if (updatedProduct is null) return NotFound($"Product not found ({id})");
 
-            return NoContent();
+            return Ok(updatedProduct);
         }
 
         [HttpPatch("{id}/stock")]

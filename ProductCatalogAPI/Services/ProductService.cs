@@ -3,7 +3,6 @@ using ProductCatalogAPI.Data;
 using ProductCatalogAPI.Dtos;
 using ProductCatalogAPI.Enums;
 using ProductCatalogAPI.Mappers;
-using ProductCatalogAPI.Models;
 
 namespace ProductCatalogAPI.Services;
 

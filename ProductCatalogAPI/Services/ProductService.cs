@@ -42,13 +42,13 @@ public class ProductService : IProductService
         return new ProductResponseDto(product.Id, product.Name, product.Description, product.Category, product.ImageUrl, product.Price, product.Stock, product.CreatedAt, product.UpdatedAt);
     }
 
-    public async Task<bool> UpdateAsync(Guid id, UpdateProductDto dto)
+    public async Task<ProductResponseDto?> UpdateAsync(Guid id, UpdateProductDto dto)
     {
         var product = await _context.Products.FindAsync(id);
 
-        if (product is null) return false;
+        if (product is null) return null;
 
-        _context.Entry(product).CurrentValues.SetValues(dto);
+       _context.Entry(product).CurrentValues.SetValues(dto);
         product.UpdatedAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
 

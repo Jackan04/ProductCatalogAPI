@@ -11,12 +11,11 @@ public class Order
     public OrderStatus Status { get; set; }
 
     public Guid CartId { get; set; }
-    public Cart Cart { get; set; }
+    public Cart? Cart { get; set; }
 
-    public Order(Cart cart, string orderAdress)
+    public Order(string orderAdress)
     {
         OrderAdress = orderAdress;
-        Cart = cart;
         CreatedAt = DateTime.Now;
         Status = OrderStatus.Pending;
     }

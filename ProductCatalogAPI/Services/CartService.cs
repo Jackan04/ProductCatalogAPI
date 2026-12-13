@@ -1,31 +1,39 @@
-using System;
+using Microsoft.EntityFrameworkCore;
+using ProductCatalogAPI.Data;
 using ProductCatalogAPI.Dtos;
+using ProductCatalogAPI.Mappers;
 
 namespace ProductCatalogAPI.Services;
 
 public class CartService : ICartService
 {
-    public Task<CartItemResponseDto?> AddItemAsync(Guid cartId, CreateCartItemDto dto)
+
+    private readonly ApplicationDbContext _context;
+
+    public CartService(ApplicationDbContext context)
+    {
+        _context = context;
+    }
+    public async Task<IEnumerable<CartResponseDto>> GetAllAsync()
+    {
+        return await _context.Carts
+                                .Select(c => CartMapper.ToResponseDto(c))
+                                .ToListAsync();
+    }
+
+    public Task<CartResponseDto?> GetByIdAsync(Guid id)
     {
         throw new NotImplementedException();
     }
-
     public Task<CartResponseDto> CreateAsync(CreateCartDto dto)
     {
         throw new NotImplementedException();
     }
-
     public Task<bool> DeleteAsync(Guid id)
     {
         throw new NotImplementedException();
     }
-
-    public Task<IEnumerable<CartResponseDto>> GetAllAsync()
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<CartResponseDto?> GetByIdAsync(Guid id)
+    public Task<CartItemResponseDto?> AddItemAsync(Guid cartId, CreateCartItemDto dto)
     {
         throw new NotImplementedException();
     }

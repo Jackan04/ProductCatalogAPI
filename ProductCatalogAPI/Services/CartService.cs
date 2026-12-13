@@ -22,9 +22,13 @@ public class CartService : ICartService
                                 .ToListAsync();
     }
 
-    public Task<CartResponseDto?> GetByIdAsync(Guid id)
+    public async Task<CartResponseDto?> GetByIdAsync(Guid id)
     {
-        throw new NotImplementedException();
+        return await _context.Carts
+                                .AsNoTracking()
+                                .Where(c => c.Id == id)
+                                .Select(c => CartMapper.ToResponseDto(c))
+                                .FirstOrDefaultAsync();
     }
     public Task<CartResponseDto> CreateAsync(CreateCartDto dto)
     {

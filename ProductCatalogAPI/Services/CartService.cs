@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using ProductCatalogAPI.Data;
 using ProductCatalogAPI.Dtos;
 using ProductCatalogAPI.Mappers;
+using ProductCatalogAPI.Models;
 
 namespace ProductCatalogAPI.Services;
 
@@ -30,17 +31,35 @@ public class CartService : ICartService
                                 .Select(c => CartMapper.ToResponseDto(c))
                                 .FirstOrDefaultAsync();
     }
-    public Task<CartResponseDto> CreateAsync(CreateCartDto dto)
+    public async Task<CartResponseDto?> AddItemAsync(Guid? cartId, CreateCartItemDto dto)
     {
-        throw new NotImplementedException();
-    }
-    public Task<bool> DeleteAsync(Guid id)
-    {
-        throw new NotImplementedException();
-    }
-    public Task<CartItemResponseDto?> AddItemAsync(Guid cartId, CreateCartItemDto dto)
-    {
-        throw new NotImplementedException();
+        Cart? cart;
+
+        if (cartId is null)
+        {
+            cart = new();
+            _context.Carts.Add(cart);
+        }
+        else
+        {
+            cart = await _context.Carts
+                                    .Include(c => c.Items)
+                                    .FirstOrDefaultAsync(c => c.Id == cartId.Value);
+
+            if (cart is null) return null;
+        }
+
+        var product = await _context.Products.FindAsync(dto.ProductId);
+
+        if (product is null) return null;
+
+        var cartItem = new CartItem(product.Name, dto.Quantity, product.Price);
+
+        cart.Items.Add(cartItem);
+
+        await _context.SaveChangesAsync();
+
+        return CartMapper.ToResponseDto(cart);
     }
 
     public Task<bool> RemoveItemAsync(Guid cartId, Guid cartItemId)

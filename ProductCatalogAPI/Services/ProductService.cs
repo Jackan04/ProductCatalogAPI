@@ -23,12 +23,14 @@ public class ProductService : IProductService
         }
 
         return await query
+                        .AsNoTracking()
                         .Select(p => ProductMapper.ToResponseDto(p))
                         .ToListAsync();
     }
     public async Task<ProductResponseDto?> GetByIdAsync(Guid id)
     {
         return await _context.Products
+                                 .AsNoTracking()
                                  .Where(p => p.Id == id)
                                  .Select(p => ProductMapper.ToResponseDto(p))
                                  .FirstOrDefaultAsync();

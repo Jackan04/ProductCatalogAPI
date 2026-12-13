@@ -17,6 +17,7 @@ public class CartService : ICartService
     public async Task<IEnumerable<CartResponseDto>> GetAllAsync()
     {
         return await _context.Carts
+                                .AsNoTracking()
                                 .Select(c => CartMapper.ToResponseDto(c))
                                 .ToListAsync();
     }

@@ -56,6 +56,7 @@ public class CartService : ICartService
         var cartItem = new CartItem(product.Name, dto.Quantity, product.Price);
 
         cart.Items.Add(cartItem);
+        cartItem.ProductId = product.Id;
 
         await _context.SaveChangesAsync();
 

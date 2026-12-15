@@ -75,9 +75,13 @@ public class CartService : ICartService
         return CartMapper.ToResponseDto(cart);
     }
 
-    public Task<bool> RemoveItemAsync(Guid cartId, Guid cartItemId)
+    public async Task<bool> RemoveItemAsync(Guid cartId, Guid cartItemId)
     {
-        throw new NotImplementedException();
+        var rows = await _context.Items
+                                    .Where(i => i.CartId == cartId && i.Id == cartItemId)
+                                    .ExecuteDeleteAsync();
+
+        return rows > 0;
     }
 
     public Task<CartItemResponseDto?> UpdateItemAsync(Guid cartId, Guid cartItemId, UpdateCartItemDto dto)

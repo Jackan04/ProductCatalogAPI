@@ -85,7 +85,7 @@ public class CartService : ICartService
         var cart = await _context.Carts
                                 .AsNoTracking()
                                 .Include(c => c.Items)
-                                .FirstOrDefaultAsync();
+                                .FirstOrDefaultAsync(c => c.Id == cartId);
         
         return cart is null ? null : CartMapper.ToResponseDto(cart);
     }

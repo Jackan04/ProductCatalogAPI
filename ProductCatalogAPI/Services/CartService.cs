@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProductCatalogAPI.Data;
 using ProductCatalogAPI.Dtos;
@@ -75,16 +76,21 @@ public class CartService : ICartService
         return CartMapper.ToResponseDto(cart);
     }
 
-    public async Task<bool> RemoveItemAsync(Guid cartId, Guid cartItemId)
+    public async Task<CartResponseDto?> RemoveItemAsync(Guid cartId, Guid cartItemId)
     {
-        var rows = await _context.Items
-                                    .Where(i => i.CartId == cartId && i.Id == cartItemId)
-                                    .ExecuteDeleteAsync();
+        await _context.Items
+                        .Where(i => i.Id == cartItemId)
+                        .ExecuteDeleteAsync();
 
-        return rows > 0;
+        var cart = await _context.Carts
+                                .AsNoTracking()
+                                .Include(c => c.Items)
+                                .FirstOrDefaultAsync();
+        
+        return cart is null ? null : CartMapper.ToResponseDto(cart);
     }
 
-    public Task<CartItemResponseDto?> UpdateItemAsync(Guid cartId, Guid cartItemId, UpdateCartItemDto dto)
+    public async Task<CartItemResponseDto?> UpdateItemAsync(Guid cartId, Guid cartItemId, UpdateCartItemDto dto)
     {
         throw new NotImplementedException();
     }

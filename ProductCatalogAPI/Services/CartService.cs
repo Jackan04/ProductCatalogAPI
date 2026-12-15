@@ -91,7 +91,7 @@ public class CartService : ICartService
 
     public async Task<CartResponseDto?> UpdateItemAsync(Guid cartId, Guid cartItemId, UpdateCartItemDto dto)
     {
-        var item = await _context.Items.FindAsync(cartItemId);
+        var item = await _context.Items.FirstOrDefaultAsync(i => i.CartId == cartId && i.Id == cartItemId);
 
         if(item is null) return null;
 

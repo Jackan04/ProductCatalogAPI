@@ -33,6 +33,13 @@ public class CartService : ICartService
     }
     public async Task<CartResponseDto?> AddItemAsync(Guid? cartId, CreateCartItemDto dto)
     {
+        if (dto.Quantity <= 0) return null;
+
+        var product = await _context.Products.FindAsync(dto.ProductId);
+
+        if (product is null) return null;
+        if (product.Stock < dto.Quantity) return null;
+
         Cart? cart;
 
         if (cartId is null)
@@ -49,14 +56,19 @@ public class CartService : ICartService
             if (cart is null) return null;
         }
 
-        var product = await _context.Products.FindAsync(dto.ProductId);
 
-        if (product is null) return null;
+        var existingItem = cart.Items.FirstOrDefault(i => i.ProductId == product.Id);
 
-        var cartItem = new CartItem(product.Name, dto.Quantity, product.Price);
-
-        cart.Items.Add(cartItem);
-        cartItem.ProductId = product.Id;
+        if (existingItem is not null)
+        {
+            existingItem.Quantity += dto.Quantity;
+        }
+        else
+        {
+            var cartItem = new CartItem(product.Name, dto.Quantity, product.Price);
+            cartItem.ProductId = product.Id;
+            cart.Items.Add(cartItem);
+        }
 
         await _context.SaveChangesAsync();
 

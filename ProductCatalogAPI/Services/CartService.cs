@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProductCatalogAPI.Data;
 using ProductCatalogAPI.Dtos;
@@ -90,8 +89,21 @@ public class CartService : ICartService
         return cart is null ? null : CartMapper.ToResponseDto(cart);
     }
 
-    public async Task<CartItemResponseDto?> UpdateItemAsync(Guid cartId, Guid cartItemId, UpdateCartItemDto dto)
+    public async Task<CartResponseDto?> UpdateItemAsync(Guid cartId, Guid cartItemId, UpdateCartItemDto dto)
     {
-        throw new NotImplementedException();
+        var item = await _context.Items.FindAsync(cartItemId);
+
+        if(item is null) return null;
+
+        item.Quantity = dto.Quantity;
+
+        await _context.SaveChangesAsync();
+
+        var cart = await _context.Carts
+                                    .AsNoTracking()
+                                    .Include(c => c.Items)
+                                    .FirstOrDefaultAsync(c => c.Id == cartId);
+
+        return cart is null ? null : CartMapper.ToResponseDto(cart);
     }
 }

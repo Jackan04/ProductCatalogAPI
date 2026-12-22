@@ -84,6 +84,7 @@ public class CartService : ICartService
             cart.Items.Add(cartItem);
         }
 
+        cart.UpdatedAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
 
         return CartMapper.ToResponseDto(cart);
@@ -96,19 +97,38 @@ public class CartService : ICartService
                         .ExecuteDeleteAsync();
 
         var cart = await _context.Carts
-                                .AsNoTracking()
                                 .Include(c => c.Items)
                                 .FirstOrDefaultAsync(c => c.Id == cartId);
 
-        return cart is null ? null : CartMapper.ToResponseDto(cart);
+        if(cart is null) return null;
+
+        cart.UpdatedAt = DateTime.UtcNow;
+        await _context.SaveChangesAsync();
+
+        return CartMapper.ToResponseDto(cart);
     }
 
     public async Task<CartResponseDto?> UpdateItemAsync(Guid cartId, Guid cartItemId, UpdateCartItemDto dto)
     {
-        var item = await _context.Items.FirstOrDefaultAsync(i => i.CartId == cartId && i.Id == cartItemId);
+        if (dto.Quantity <= 0) return null;
+
+        var item = await _context.Items
+                                    .Include(i => i.Product)
+                                    .Include(i => i.Cart)
+                                    .FirstOrDefaultAsync(i => i.CartId == cartId && i.Id == cartItemId);
+
 
         if (item is null) return null;
+        
+        if(item.Product is null || item.Cart is null)
+        {
+            throw new InvalidOperationException("Cart item has missing navigation properties.");
+        }
 
+
+        if (dto.Quantity > item.Product.Stock) return null;
+
+        item.Cart.UpdatedAt = DateTime.UtcNow;
         item.Quantity = dto.Quantity;
 
         await _context.SaveChangesAsync();

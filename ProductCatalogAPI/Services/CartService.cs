@@ -92,7 +92,7 @@ public class CartService : ICartService
     public async Task<CartResponseDto?> RemoveItemAsync(Guid cartId, Guid cartItemId)
     {
         await _context.Items
-                        .Where(i => i.Id == cartItemId)
+                        .Where(i => i.Id == cartItemId && i.CartId == cartId)
                         .ExecuteDeleteAsync();
 
         var cart = await _context.Carts

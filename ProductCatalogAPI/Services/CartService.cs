@@ -31,33 +31,47 @@ public class CartService : ICartService
                                 .Select(c => CartMapper.ToResponseDto(c))
                                 .FirstOrDefaultAsync();
     }
-    public async Task<CartResponseDto?> AddItemAsync(Guid? cartId, CreateCartItemDto dto)
+
+    public async Task<CartResponseDto?> CreateCartAsync(CreateCartItemDto dto)
+    {
+        if (dto.Quantity <= 0) return null;
+
+        var product = await _context.Products.FindAsync(dto.ProductId);
+
+        if (product is null || dto.Quantity > product.Stock) return null;
+
+        var cart = new Cart();
+
+        _context.Carts.Add(cart);
+
+        var cartItem = new CartItem(product.Name, dto.Quantity, product.Price);
+
+        cart.Items.Add(cartItem);
+        cartItem.ProductId = product.Id;
+
+        await _context.SaveChangesAsync();
+
+        return CartMapper.ToResponseDto(cart);
+    }
+    public async Task<CartResponseDto?> AddItemAsync(CreateCartItemDto dto, Guid cartId)
     {
         if (dto.Quantity <= 0) return null;
 
         var product = await _context.Products.FindAsync(dto.ProductId);
 
         if (product is null) return null;
-        if (product.Stock < dto.Quantity) return null;
 
-        Cart? cart;
-
-        if (cartId is null)
-        {
-            cart = new();
-            _context.Carts.Add(cart);
-        }
-        else
-        {
-            cart = await _context.Carts
+        var cart = await _context.Carts
                                     .Include(c => c.Items)
-                                    .FirstOrDefaultAsync(c => c.Id == cartId.Value);
+                                    .FirstOrDefaultAsync(c => c.Id == cartId);
 
-            if (cart is null) return null;
-        }
-
+        if (cart is null) return null;
 
         var existingItem = cart.Items.FirstOrDefault(i => i.ProductId == product.Id);
+
+        var requestedQuantity = dto.Quantity + (existingItem?.Quantity ?? 0);
+
+        if (requestedQuantity > product.Stock) return null;
 
         if (existingItem is not null)
         {
@@ -85,7 +99,7 @@ public class CartService : ICartService
                                 .AsNoTracking()
                                 .Include(c => c.Items)
                                 .FirstOrDefaultAsync(c => c.Id == cartId);
-        
+
         return cart is null ? null : CartMapper.ToResponseDto(cart);
     }
 
@@ -93,7 +107,7 @@ public class CartService : ICartService
     {
         var item = await _context.Items.FirstOrDefaultAsync(i => i.CartId == cartId && i.Id == cartItemId);
 
-        if(item is null) return null;
+        if (item is null) return null;
 
         item.Quantity = dto.Quantity;
 

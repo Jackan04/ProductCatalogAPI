@@ -117,14 +117,7 @@ public class CartService : ICartService
                                     .Include(i => i.Cart)
                                     .FirstOrDefaultAsync(i => i.CartId == cartId && i.Id == cartItemId);
 
-
         if (item is null) return null;
-        
-        if(item.Product is null || item.Cart is null)
-        {
-            throw new InvalidOperationException("Cart item has missing navigation properties.");
-        }
-
 
         if (dto.Quantity > item.Product.Stock) return null;
 

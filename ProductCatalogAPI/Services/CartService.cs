@@ -80,7 +80,7 @@ public class CartService : ICartService
         else
         {
             var cartItem = new CartItem(product.Name, dto.Quantity, product.Price);
-            cartItem.ProductId = product.Id;
+            cartItem.Product = product;
             cart.Items.Add(cartItem);
         }
 
